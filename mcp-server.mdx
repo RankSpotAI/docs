@@ -289,7 +289,7 @@ Once connected, talk to your agent in plain English. Good starting prompts:
 
 ## Available tools
 
-The server exposes 64 tools. Your agent picks the right ones automatically, so you rarely need this list. It is here for reference.
+Your agent picks the right tools automatically, so you rarely need this list. It is here for reference.
 
 <AccordionGroup>
   <Accordion title="Workspace">
@@ -297,6 +297,9 @@ The server exposes 64 tools. Your agent picks the right ones automatically, so y
     | --- | --- |
     | `rankspot_list_workspaces` | Every workspace you can reach, with its organization, brand, and domain. |
     | `rankspot_get_workspace` | Brand and business context: name, domain, what you sell, audience, tone, country, and language. |
+    | `rankspot_list_organizations` | The organizations you belong to, with your role, to pick where a new workspace goes. |
+    | `rankspot_create_workspace` | Create a workspace with its brand context, schedule, and monthly spending limit. Needs a personal connection. |
+    | `rankspot_update_workspace` | Change a workspace's brand context, generation instructions, publish mode, schedule, or monthly limit. |
   </Accordion>
 
   <Accordion title="Keywords">
@@ -383,11 +386,13 @@ The server exposes 64 tools. Your agent picks the right ones automatically, so y
     | --- | --- |
     | `rankspot_ai_visibility_summary` | Overall visibility, score per platform, share of voice, and citation share. |
     | `rankspot_list_ai_prompts` | The questions RankSpot asks the AI platforms on every run. |
-    | `rankspot_add_ai_prompt` | Start tracking a new question. |
+    | `rankspot_add_ai_prompt` | Start tracking a new question, optionally asked from another country. |
     | `rankspot_update_ai_prompt` | Reword a tracked prompt while keeping its history. |
     | `rankspot_archive_ai_prompt` | Stop running a prompt and free an allowance slot. History is kept. |
     | `rankspot_unarchive_ai_prompt` | Put an archived prompt back into the daily run. |
-    | `rankspot_list_ai_responses` | The answers the platforms gave, newest first, with the brands they named. |
+    | `rankspot_start_ai_visibility_job` | Ask chosen prompts on chosen platforms now instead of waiting for the schedule. |
+    | `rankspot_get_ai_visibility_job` | Check whether a job is queued, running, completed, or failed. |
+    | `rankspot_list_ai_responses` | The answers the platforms gave, newest first, with the brands they named. Filter by `jobId` for one job's answers. |
     | `rankspot_get_ai_response` | One full answer as markdown, with its citations, searches, and brand mentions. |
     | `rankspot_list_ai_citations` | The pages AI engines cite most when answering your prompts. |
     | `rankspot_update_ai_citation_status` | Mark a cited page processed, or requeue it as new. |

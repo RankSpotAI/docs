@@ -46,7 +46,7 @@
       },
       {
         "group": "API Endpoints",
-        "openapi": "https://api.rankspot.ai/docs-json",
+        "openapi": "https://api.rankspot.ai/openapi.json",
         "expanded": true
       }
     ]
