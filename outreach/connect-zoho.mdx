@@ -1,0 +1,75 @@
+---
+title: "Connect a Zoho Mail mailbox"
+sidebarTitle: "Connect Zoho Mail"
+description: "Turn on IMAP access, create an app password, and connect your Zoho Mail address to RankSpot outreach."
+---
+
+RankSpot sends outreach from your own mailbox and reads replies from its inbox. For Zoho Mail this takes three steps, about five minutes in total.
+
+<Warning>
+  Your normal Zoho password does not work here. You need IMAP access turned on and an app-specific password, or the connection fails with "IMAP login failed".
+</Warning>
+
+## Step 1: Turn on IMAP access
+
+IMAP access is off by default for many Zoho accounts.
+
+1. Open [Zoho Mail](https://mail.zoho.eu) and click the **Settings** gear.
+2. Go to **Mail Accounts** and select your email address.
+3. Open the **IMAP** tab and tick **IMAP Access**.
+
+<Note>
+  If you use Zoho through your company and the **IMAP Access** option is missing, your Zoho admin has turned IMAP off for the organization. Ask them to enable it for your user in **Admin Console** under **Users**, then **Mail Settings**.
+</Note>
+
+## Step 2: Create an app-specific password
+
+1. Open [Zoho Accounts](https://accounts.zoho.eu) and go to **Security**.
+2. Click **App Passwords**, then **Generate New Password**.
+3. Name it `RankSpot` and click **Generate**.
+4. Copy the password. Zoho shows it only once.
+
+## Step 3: Connect the mailbox in RankSpot
+
+1. In RankSpot, open **Outreach** and click **Connect a mailbox**.
+2. Choose **Zoho Mail** as the provider.
+3. Enter your full email address, for example `alex@yourdomain.com`.
+4. Paste the app password from step 2, without spaces.
+5. Click **Connect**.
+
+RankSpot checks the login before saving. Once it connects, you are ready to send.
+
+## Server settings
+
+RankSpot fills these in for you when you choose **Zoho Mail**. They are for Zoho accounts on the EU data center.
+
+| Setting | Value |
+| --- | --- |
+| IMAP server | `imappro.zoho.eu`, port `993` |
+| SMTP server | `smtppro.zoho.eu`, port `465` |
+| Username | Your full email address |
+
+If your account lives on another Zoho data center, open **Server settings** in the connect form and change the domain. For example, accounts on zoho.com use `imappro.zoho.com` and `smtppro.zoho.com`. To check which one you are on, look at the address bar when you are signed in to Zoho Mail.
+
+<Tip>
+  Use `imappro` and `smtppro` for addresses on your own domain. Free `@zoho.com` or `@zoho.eu` addresses use `imap.zoho.com` and `smtp.zoho.com` (or the `.eu` versions) instead.
+</Tip>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="IMAP login failed. Check the username and app password.">
+    Zoho rejected the login. Check, in this order:
+
+    1. **IMAP Access** is ticked (step 1). This is the most common cause.
+    2. You pasted the app-specific password, not your normal Zoho password.
+    3. The username is your full email address.
+    4. The servers match your Zoho data center (`.eu` or `.com`).
+  </Accordion>
+  <Accordion title="IMAP server was not found or did not respond">
+    The server name or port is wrong. Compare them with the table above.
+  </Accordion>
+  <Accordion title="SMTP login failed">
+    IMAP worked but sending did not. Check that SMTP is allowed for your user in Zoho, and that your admin has not blocked it for the organization.
+  </Accordion>
+</AccordionGroup>
